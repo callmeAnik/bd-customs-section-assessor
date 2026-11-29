@@ -1,0 +1,95 @@
+{
+  "name": "Port 1 (rename me)",
+  "sections": [
+    {
+      "name": "Section 1(A)",
+      "range": "01–14",
+      "from": 100,
+      "to": 1499
+    },
+    {
+      "name": "Section 1(B)",
+      "range": "15–24",
+      "from": 1500,
+      "to": 2499
+    },
+    {
+      "name": "Section 2",
+      "range": "25–29",
+      "from": 2500,
+      "to": 2999
+    },
+    {
+      "name": "Section 3",
+      "range": "42–49",
+      "from": 4200,
+      "to": 4999
+    },
+    {
+      "name": "Section 4",
+      "range": "50–70",
+      "from": 5000,
+      "to": 7099
+    },
+    {
+      "name": "Section 5(A)",
+      "range": "8401–8442",
+      "from": 8401,
+      "to": 8442
+    },
+    {
+      "name": "Section 5(B)",
+      "range": "8443–8487",
+      "from": 8443,
+      "to": 8487
+    },
+    {
+      "name": "Section 6",
+      "range": "90–96",
+      "from": 9000,
+      "to": 9699
+    },
+    {
+      "name": "Section 7(A)",
+      "range": "30–38",
+      "from": 3000,
+      "to": 3899
+    },
+    {
+      "name": "Section 7(B)",
+      "range": "39–41",
+      "from": 3900,
+      "to": 4199
+    },
+    {
+      "name": "Section 8(A)",
+      "range": "71–81",
+      "from": 7100,
+      "to": 8199
+    },
+    {
+      "name": "Section 8(B)",
+      "range": "82–83",
+      "from": 8200,
+      "to": 8399
+    },
+    {
+      "name": "Section 9(A)",
+      "range": "8501–8517",
+      "from": 8501,
+      "to": 8517
+    },
+    {
+      "name": "Section 9(B)",
+      "range": "86–89",
+      "from": 8600,
+      "to": 8999
+    },
+    {
+      "name": "Section 9(C)",
+      "range": "8518–8548",
+      "from": 8518,
+      "to": 8548
+    }
+  ]
+}
