@@ -1,7 +1,7 @@
 [
   {
     "id": "chattagram",
-    "name": "chattagram sea port",
+    "name": "Chattagram Sea Port",
     "file": "chattagram.json"
   },
   { "id": "dhaka-icd", "name": "Dhaka ICD", "file": "dhaka-icd.json" }
