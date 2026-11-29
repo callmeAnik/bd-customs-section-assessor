@@ -3,5 +3,6 @@
     "id": "chattagram",
     "name": "chattagram sea port",
     "file": "chattagram.json"
-  }
+  },
+  { "id": "dhaka-icd", "name": "Dhaka ICD", "file": "dhaka-icd.json" }
 ]
