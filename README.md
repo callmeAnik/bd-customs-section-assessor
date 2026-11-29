@@ -1,8 +1,8 @@
-# PI Customs Section Assessor
+# BD Customs Section Assessor
 
 Upload a Proforma Invoice (Excel) and see which customs **section** it falls under, based on the highest total amount per section. Works fully in the browser. Your file is never uploaded anywhere.
 
-**Live app:** https://callmeAnik.github.io/pi-section-assessor/
+**Live app:** https://callmeAnik.github.io/bd-customs-section-assessor/
 
 ## How to use
 1. Choose a **port** (each port has its own section table).
