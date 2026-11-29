@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Customs Assessment Section Acknowledgement</title>
+<title>PI Customs Section Assessor</title>
 <style>
 :root{
   --bg:#f4f6fa;--panel:#ffffff;--ink:#0f1b33;--ink2:#3b4863;--mute:#6b7894;--line:#e3e8f1;--line2:#eef1f7;
@@ -252,9 +252,9 @@ tfoot td{position:sticky;bottom:0;background:var(--panel);font-weight:700;border
 </head>
 <body>
 
-<header class="bar"><span class="credit" title="Builder">© <b>callmeAnik</b></span><div class="in">
+<header class="bar"><span class="credit" title="Builder">built by <b>Anik</b></span><div class="in">
   <div class="logo">PI</div>
-  <div><h1>Customs Assessment Section Acknowledgement</h1><small>Find the customs section of a Proforma Invoice</small></div>
+  <div><h1>PI Customs Section Assessor</h1><small>Determine the customs section of a Proforma Invoice</small></div>
   <button class="ibtn" id="panelBtn" aria-pressed="false" title="Hide or show the upload panel">◧ <span id="panelLbl">Hide panel</span></button>
   <div class="barfile hidden" id="barfile" role="button" tabindex="0"></div>
   <div class="sp"></div>
@@ -267,6 +267,8 @@ tfoot td{position:sticky;bottom:0;background:var(--panel);font-weight:700;border
   <section class="card" id="portcard">
     <div class="hd"><span class="step">1</span>Port<span class="r"><span class="badge" id="portcount"></span></span></div>
     <div class="bd"><label for="port">Choose port / section table</label><select id="port"></select></div>
+      <div id="viewwrap" class="hidden" style="margin-top:10px"><label for="view">Group type</label><select id="view"></select></div>
+      <details id="portnotes" class="hidden" style="margin-top:10px"><summary style="cursor:pointer;font-size:12px;color:var(--ink2)">Not decided by HS code</summary><ul id="notelist" style="margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--ink2)"></ul></details>
   </section>
 
   <section class="card" id="up">
@@ -710,20 +712,39 @@ async function exportPDF(){
 }
 
 
-/* ports: each port = one JSON file in /ports, listed in ports/index.json */
-let PORT_NAME="Built-in table";const BUILTIN=SECTIONS;
-const toRows=d=>d.sections.map(x=>[x.name,x.range,x.from,x.to]);
-async function applyPort(id,fromUser){
+/* ports: each port = one JSON file in /ports, listed in ports/index.json.
+   A port file has either "sections" (one table) or "tables" (several, e.g. Assessment / Examination). */
+let PORT_NAME="Built-in table",PORT_DATA=null,PORT_ID="";
+const toRows=t=>t.sections.map(x=>[x.name,x.range,x.from,x.to]);
+const tablesOf=d=>d.tables||[{id:"main",name:"Sections",sections:d.sections||[]}];
+function setTable(tid,fromUser){
+  const ts=tablesOf(PORT_DATA),t=ts.find(x=>x.id===tid)||ts[0];
+  SECTIONS=toRows(t);
+  PORT_NAME=((window.PORTS||[]).find(p=>p.id===PORT_ID)||{}).name||PORT_DATA.name||"";
+  if(ts.length>1)PORT_NAME+=" · "+t.name;
+  $("view").value=t.id;
+  $("portcount").textContent=SECTIONS.length+" "+(PORT_DATA.unit||"sections");
+  const u=new URL(location);u.searchParams.set("port",PORT_ID);
+  if(ts.length>1)u.searchParams.set("view",t.id);else u.searchParams.delete("view");
+  history.replaceState(null,"",u);
+  try{localStorage.setItem("pi-port",PORT_ID)}catch(e){}
+  if(wb&&$("sheet").value)run();
+  if(fromUser)toast(PORT_NAME);
+}
+async function applyPort(id,fromUser,viewWanted){
   const p=(window.PORTS||[]).find(x=>x.id===id);if(!p)return;
   try{
     const r=await fetch("ports/"+p.file,{cache:"no-cache"});if(!r.ok)throw 0;
-    SECTIONS=toRows(await r.json());PORT_NAME=p.name;
+    PORT_DATA=await r.json();PORT_ID=id;
   }catch(e){toast("Could not load "+p.file);return}
-  $("port").value=id;$("portcount").textContent=SECTIONS.length+" sections";
-  try{localStorage.setItem("pi-port",id)}catch(e){}
-  const u=new URL(location);u.searchParams.set("port",id);history.replaceState(null,"",u);
-  if(wb&&$("sheet").value)run();
-  if(fromUser)toast("Port: "+p.name);
+  $("port").value=id;
+  const ts=tablesOf(PORT_DATA);
+  $("view").innerHTML=ts.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
+  $("viewwrap").classList.toggle("hidden",ts.length<2);
+  const notes=PORT_DATA.notes||[];
+  $("portnotes").classList.toggle("hidden",!notes.length);
+  $("notelist").innerHTML=notes.map(n=>`<li><b>${esc(n.name)}</b>: ${esc(n.covers)}</li>`).join("");
+  setTable(viewWanted||ts[0].id,fromUser);
 }
 async function initPorts(){
   try{
@@ -733,12 +754,13 @@ async function initPorts(){
     window.PORTS=[];$("port").innerHTML="<option>Built-in table</option>";$("port").disabled=true;
     $("portcount").textContent=SECTIONS.length+" sections";return}
   $("port").innerHTML=PORTS.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
-  let want=new URL(location).searchParams.get("port");
+  const q=new URL(location).searchParams;let want=q.get("port");
   try{want=want||localStorage.getItem("pi-port")}catch(e){}
   if(!PORTS.some(p=>p.id===want))want=PORTS[0].id;
-  await applyPort(want,false);
+  await applyPort(want,false,q.get("view"));
 }
 $("port").onchange=()=>applyPort($("port").value,true);
+$("view").onchange=()=>setTable($("view").value,true);
 initPorts();
 
 /* wiring */
