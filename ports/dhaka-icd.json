@@ -1,0 +1,112 @@
+{
+  "name": "Dhaka ICD",
+  "unit": "groups",
+  "tables": [
+    {
+      "id": "assessment",
+      "name": "Import Assessment Groups",
+      "sections": [
+        {
+          "name": "Import Assessment Group-1",
+          "range": "01–27",
+          "from": 100,
+          "to": 2799
+        },
+        {
+          "name": "Import Assessment Group-2",
+          "range": "28–49",
+          "from": 2800,
+          "to": 4999
+        },
+        {
+          "name": "Import Assessment Group-3",
+          "range": "50–63",
+          "from": 5000,
+          "to": 6399
+        },
+        {
+          "name": "Import Assessment Group-4",
+          "range": "64–83",
+          "from": 6400,
+          "to": 8399
+        },
+        {
+          "name": "Import Assessment Group-5",
+          "range": "84",
+          "from": 8400,
+          "to": 8499
+        },
+        {
+          "name": "Import Assessment Group-6",
+          "range": "85",
+          "from": 8500,
+          "to": 8599
+        },
+        {
+          "name": "Import Assessment Group-7",
+          "range": "86–92",
+          "from": 8600,
+          "to": 9299
+        },
+        {
+          "name": "Import Assessment Group-8",
+          "range": "93–98",
+          "from": 9300,
+          "to": 9899
+        }
+      ]
+    },
+    {
+      "id": "examination",
+      "name": "Import Examination Groups",
+      "sections": [
+        {
+          "name": "Import Examination Group-1",
+          "range": "01–27",
+          "from": 100,
+          "to": 2799
+        },
+        {
+          "name": "Import Examination Group-2",
+          "range": "28–49",
+          "from": 2800,
+          "to": 4999
+        },
+        {
+          "name": "Import Examination Group-3",
+          "range": "50–63",
+          "from": 5000,
+          "to": 6399
+        },
+        {
+          "name": "Import Examination Group-4",
+          "range": "64–83",
+          "from": 6400,
+          "to": 8399
+        },
+        {
+          "name": "Import Examination Group-5",
+          "range": "84–85",
+          "from": 8400,
+          "to": 8599
+        },
+        {
+          "name": "Import Examination Group-6",
+          "range": "86–98 (Baggage)",
+          "from": 8600,
+          "to": 9899
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "name": "Import Assessment Group-9",
+      "covers": "Irrespective of Chapter/HS code: imports of garments and other goods under bond, government goods consignments and tender payments, temporary imports subject to re-export/return, and imports under the Baggage Rules. Decided by the nature of the import, so check manually."
+    },
+    {
+      "name": "Export Assessment, Export Examination, Unstuffing, Delivery Gate, Foreign Post Office",
+      "covers": "Irrespective of Chapter/HS code. Not decided by the invoice items."
+    }
+  ]
+}
