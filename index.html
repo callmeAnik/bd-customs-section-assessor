@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PI Customs Section Assessor</title>
+<title>Customs Assessment Section Finding</title>
 <style>
 :root{
   --bg:#f4f6fa;--panel:#ffffff;--ink:#0f1b33;--ink2:#3b4863;--mute:#6b7894;--line:#e3e8f1;--line2:#eef1f7;
@@ -252,9 +252,9 @@ tfoot td{position:sticky;bottom:0;background:var(--panel);font-weight:700;border
 </head>
 <body>
 
-<header class="bar"><span class="credit" title="Builder">built by <b>Anik</b></span><div class="in">
+<header class="bar"><span class="credit" title="Builder">© <b>Anik</b></span><div class="in">
   <div class="logo">PI</div>
-  <div><h1>PI Customs Section Assessor</h1><small>Determine the customs section of a Proforma Invoice</small></div>
+  <div><h1>Customs Assessment Section Finding</h1><small>Determine the customs section of a Proforma Invoice</small></div>
   <button class="ibtn" id="panelBtn" aria-pressed="false" title="Hide or show the upload panel">◧ <span id="panelLbl">Hide panel</span></button>
   <div class="barfile hidden" id="barfile" role="button" tabindex="0"></div>
   <div class="sp"></div>
@@ -704,7 +704,7 @@ async function exportPDF(){
       didParseCell:d=>{if(d.section==="head"&&d.column.index>=4)d.cell.styles.halign="right"},
       didDrawCell:d=>{if(d.section==="body"&&d.column.index===3){doc.setFillColor(...rgb(colorOf(a[d.row.index].sec)));doc.roundedRect(d.cell.x+2.5,d.cell.y+3,3.2,3.2,.6,.6,"F")}}});
     const n=doc.internal.getNumberOfPages();
-    for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(130,138,155);doc.text("PI Customs Section Assessor",M,H-6);doc.text(`Page ${i} of ${n}`,W-M,H-6,{align:"right"})}
+    for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(130,138,155);doc.text("Customs Assessment Section Finding",M,H-6);doc.text(`Page ${i} of ${n}`,W-M,H-6,{align:"right"})}
     doc.save(`PI_${slug()}_${f==="all"?"all_sections":f.replace(/\W+/g,"_")}${q?"_filtered":""}.pdf`);
     toast("PDF downloaded — "+(f==="all"?"all sections":f)+(q?" (search applied)":""));
   }catch(err){console.error(err);toast("Could not create the PDF")}
